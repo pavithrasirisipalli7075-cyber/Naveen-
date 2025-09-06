@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Bus Finder</title>
+  <style>
+    :root{
+      --bg:#f6f8fb; --card:#ffffff; --accent:#2b6cb0; --muted:#6b7280;
+      --success:#16a34a; --danger:#ef4444;
+    }
+    body{font-family:Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; margin:0; background:var(--bg); color:#111;}
+    header{background:linear-gradient(90deg,#e6f0ff, #f8fbff); padding:20px 24px; box-shadow:0 1px 0 rgba(0,0,0,0.04);}
+    .container{max-width:1000px; margin:20px auto; padding:0 16px;}
+    h1{margin:0 0 6px 0; font-size:22px;}
+    p.lead{margin:0; color:var(--muted); font-size:14px;}
+    .card{background:var(--card); border-radius:12px; padding:16px; box-shadow:0 6px 18px rgba(16,24,40,0.04); margin-top:16px;}
+    .grid{display:grid; gap:12px;}
+    .row{display:flex; gap:12px; align-items:center;}
+    .field{flex:1;}
+    label{display:block; font-size:13px; color:var(--muted); margin-bottom:6px;}
+    input[type="text"], input[type="date"], input[type="time"], select{width:100%; padding:8px 10px; border-radius:8px; border:1px solid #e6e9ef; background:#fff; font-size:14px;}
+    button{background:var(--accent); color:#fff; border:none; padding:10px 14px; border-radius:10px; cursor:pointer; font-weight:600;}
+    button.secondary{background:transparent; color:var(--accent); border:1px solid #e6eefc;}
+    .controls{display:flex; gap:8px; flex-wrap:wrap;}
+    .results{margin-top:16px;}
+    .bus{display:flex; gap:12px; padding:12px; border-radius:10px; border:1px solid #eef2ff; align-items:center;}
+    .route{flex:1;}
+    .time{min-width:120px; text-align:center;}
+    .badge{display:inline-block; padding:6px 8px; border-radius:8px; font-size:13px; font-weight:600;}
+    .price{font-weight:700; font-size:18px;}
+    .muted{color:var(--muted); font-size:13px;}
+    .small{font-size:12px;}
+    .pill{background:#f1f5f9; padding:6px 8px; border-radius:999px; font-weight:600;}
+    .no-results{padding:20px; color:var(--muted); text-align:center;}
+    @media (max-width:720px){
+      .row{flex-direction:column; align-items:stretch;}
+      .time{min-width:90px;}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>🚌 Bus Finder</h1>
+      <p class="lead">Search buses by route, date and time. This is a demo with sample data — replace or load real data as needed.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card" aria-labelledby="search-heading">
+      <h2 id="search-heading" style="font-size:16px;margin:0 0 10px 0">Search</h2>
+
+      <form id="searchForm" class="grid" onsubmit="return false;">
+        <div class="row">
+          <div class="field">
+            <label for="from">From</label>
+            <input id="from" type="text" placeholder="e.g., Hyderabad" autocomplete="off" />
+          </div>
+          <div class="field">
+            <label for="to">To</label>
+            <input id="to" type="text" placeholder="e.g., Vijayawada" autocomplete="off" />
+          </div>
+          <div style="width:180px">
+            <label for="date">Date</label>
+            <input id="date" type="date" />
+          </div>
+        </div>
+
+        <div class="row">
+          <div style="width:160px">
+            <label for="timeFrom">Depart After</label>
+            <input id="timeFrom" type="time" />
+          </div>
+          <div style="width:160px">
+            <label for="timeTo">Depart Before</label>
+            <input id="timeTo" type="time" />
+          </div>
+
+          <div style="width:200px">
+            <label for="sort">Sort By</label>
+            <select id="sort">
+              <option value="departure">Departure time</option>
+              <option value="arrival">Arrival time</option>
+              <option value="duration">Duration</option>
+              <option value="price">Price</option>
+            </select>
+          </div>
+
+          <div style="display:flex;align-items:end;">
+            <div style="display:flex; gap:8px;">
+              <button id="searchBtn" type="button">Search</button>
+              <button id="resetBtn" class="secondary" type="button">Reset</button>
+            </div>
+          </div>
+        </div>
+      </form>
+
+      <
